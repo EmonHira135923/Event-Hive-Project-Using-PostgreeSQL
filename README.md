@@ -196,6 +196,10 @@ order by sum(total_price) desc,event_id asc;
 | 107 | Photo Walk | 3 | 5 | 3000.00 |
 | 104 | SQL Bootcamp | 4 | 6 | 1950.00 |
 
+## Viva Video
+
+[View the Viva Video](https://drive.google.com/drive/folders/1dtxGnfWA5hask02RN2tQ8FD3EIP8sSGy?usp=drive_link)
+
 ## Technologies Used
 
 - PostgreSQL
