@@ -1,3 +1,7 @@
+-- Event Hive Management · queries.sql
+-- Database: PostgreSQL
+-- Tables used: users, events, bookings
+
 -- 1st Query ==> Query 1 · Booking history — 5 marks
 -- Return the booking ID, attendee’s name, event ID, event title, ticket quantity, original booking total, and status for every booking. 
 -- Include cancelled bookings and order by booking ID from lowest to highest.
