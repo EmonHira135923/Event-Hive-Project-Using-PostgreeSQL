@@ -165,7 +165,6 @@ order by sum(total_price) desc,event_id asc;
 ```text
 .
 ├── README.md
-├── practice.sql
 └── queries.sql
 ```
 
