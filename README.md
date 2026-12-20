@@ -18,6 +18,48 @@ EventHive is a PostgreSQL-based event management database where users can organi
 | `events` | Stores event information, including its organizer, schedule, location, capacity, and ticket price. |
 | `bookings` | Records which users booked which events, the number of tickets, booking total, and status. |
 
+### `users`
+
+| Column | Data type | Constraints |
+|---|---|---|
+| `id` | `serial` | Primary key |
+| `name` | `varchar(200)` | Not null |
+| `email` | `varchar(100)` | Unique, not null |
+| `password` | `varchar(200)` | Not null |
+| `role` | `varchar(20)` | Not null; check: `role = 'attendee' OR role = 'organizer'`; default: `'attendee'` |
+| `created_at` | `timestamptz` | Not null; default: `current_timestamp` |
+| `updated_at` | `timestamptz` | Not null; default: `current_timestamp` |
+
+### `events`
+
+| Column | Data type | Constraints |
+|---|---|---|
+| `id` | `serial` | Primary key |
+| `title` | `varchar(200)` | Not null |
+| `description` | `text` | Not null |
+| `category` | `varchar(150)` | Not null |
+| `date` | `timestamptz` | Not null |
+| `location` | `varchar(100)` | Not null |
+| `total_seats` | `int` | Check: `total_seats > 0`; not null |
+| `available_seats` | `int` | Check: `available_seats >= 0 AND available_seats <= total_seats`; not null |
+| `price` | `numeric(10, 2)` | Check: `price >= 0`; not null |
+| `organizer_id` | `int` | Foreign key references `users(id)`; not null |
+| `created_at` | `timestamptz` | Not null; default: `current_timestamp` |
+| `updated_at` | `timestamptz` | Not null; default: `current_timestamp` |
+
+### `bookings`
+
+| Column | Data type | Constraints |
+|---|---|---|
+| `id` | `serial` | Primary key |
+| `event_id` | `int` | Foreign key references `events(id)`; not null |
+| `attendee_id` | `int` | Foreign key references `users(id)`; not null |
+| `tickets_booked` | `int` | Check: `tickets_booked >= 1`; not null |
+| `total_price` | `numeric(10, 2)` | Check: `total_price >= 0`; not null |
+| `status` | `varchar(50)` | Check: `status = 'confirmed' OR status = 'cancelled'`; not null; default: `'confirmed'` |
+| `created_at` | `timestamptz` | Not null; default: `current_timestamp` |
+| `updated_at` | `timestamptz` | Not null; default: `current_timestamp` |
+
 ## Database Relationships
 
 | Relationship | Cardinality | Description |
